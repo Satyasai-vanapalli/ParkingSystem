@@ -1,20 +1,19 @@
 # Parking System - Java
 
-A simple parking lot management system built in Java using OOP concepts.
+A console-based parking system built in Java to practice Object-Oriented Programming and System Design basics.
 
 ## Features
-- Park a vehicle and get a ticket
-- Automatically finds first empty spot
-- Calculate parking fee based on hours (Rs. 50 per hour)
-- Minimum charge for 1 hour using Math.ceil
-- Free the spot after vehicle leaves
+- Park vehicle with vehicle number and type (car/bike)
+- Leave vehicle and calculate parking fee automatically
+- Show all parking spots (empty / occupied)
+- Prevent duplicate parking of same vehicle
+- Parking full detection
+- Invalid choice handling
 
-## Concepts Used
-- Classes and Objects
-- ArrayList
-- Constructor
-- Methods and Return Types
-- System.currentTimeMillis()
+## Pricing
+- Bike: Rs.30 per hour
+- Car: Rs.50 per hour
+- Minimum charge is for 1 hour
 
 ## How to Run
 ```bash
