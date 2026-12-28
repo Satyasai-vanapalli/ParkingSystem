@@ -2,6 +2,7 @@ import java.util.ArrayList;
 
 class ParkingLot {
     ArrayList<ParkingSpot> spots = new ArrayList<>();
+    double totalEarnings = 0;
 
     ParkingLot(int totalSpots) {
         for (int i = 1; i <= totalSpots; i++) {
@@ -40,13 +41,14 @@ class ParkingLot {
         } else {
             money = hours * 50;
         }
-        
+
         for (ParkingSpot spot : spots) {
             if (spot.spotNumber == ticket.spotNumber) {
                 spot.remove();
                 break;
             }
         }
+        totalEarnings = totalEarnings + money;
         return money;
     }
 

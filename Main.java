@@ -11,7 +11,8 @@ public class Main {
             System.out.println("\n1. Park Vehicle");
             System.out.println("2. Leave Vehicle");
             System.out.println("3. Show Spots");
-            System.out.println("4. Exit");
+            System.out.println("4. Show Total Earnings");
+            System.out.println("5. Exit");
             System.out.print("Enter choice: ");
 
             int choice = sc.nextInt();
@@ -31,7 +32,7 @@ public class Main {
                     System.out.print("Enter vehicle type (car/bike): ");
                     String vehicleType = sc.next();
                     Ticket t = lot.parkVehicle(vehicleNumber, vehicleType);
-                    
+
                     if (t == null) {
                         System.out.println("Parking Full");
                     } else {
@@ -54,6 +55,11 @@ public class Main {
                 }
             }else if (choice == 3) {
                 lot.showSpots();
+            }else if (choice == 4) {
+                System.out.println("Total Earnings: Rs." + lot.totalEarnings);
+            }else if(choice == 5) {
+                System.out.println("Bye");
+                break;
             }else {
                 System.out.println("Invalid choice");
             }
