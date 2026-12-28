@@ -13,12 +13,13 @@ class ParkingLot {
 
 
 
-    Ticket parkVehicle(String vehicleNumber) {
+    Ticket parkVehicle(String vehicleNumber, String vehicleType) {
         for (ParkingSpot spot : spots) {
             if (spot.isEmpty) {
                 spot.park(vehicleNumber);
                 Ticket t = new Ticket();
                 t.vehicleNumber = vehicleNumber;
+                t.vehicleType = vehicleType;
                 t.spotNumber = spot.spotNumber;
                 t.entryTime = System.currentTimeMillis();
                 return t;
@@ -33,8 +34,13 @@ class ParkingLot {
         double hoursDouble = parkedTime / (1000.0 * 60 * 60);
         long hours = (long) Math.ceil(hoursDouble);
         if (hours == 0) hours = 1;
-        double money = hours * 50;
-
+        double money;
+        if (ticket.vehicleType.equalsIgnoreCase("bike")) {
+            money = hours * 30;
+        } else {
+            money = hours * 50;
+        }
+        
         for (ParkingSpot spot : spots) {
             if (spot.spotNumber == ticket.spotNumber) {
                 spot.remove();

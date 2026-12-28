@@ -28,8 +28,10 @@ public class Main {
                 if (tickets.containsKey(vehicleNumber)) {
                     System.out.println("Vehicle already parked");
                 } else {
-                    Ticket t = lot.parkVehicle(vehicleNumber);
-
+                    System.out.print("Enter vehicle type (car/bike): ");
+                    String vehicleType = sc.next();
+                    Ticket t = lot.parkVehicle(vehicleNumber, vehicleType);
+                    
                     if (t == null) {
                         System.out.println("Parking Full");
                     } else {
