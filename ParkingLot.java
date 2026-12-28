@@ -11,6 +11,8 @@ class ParkingLot {
         }
     }
 
+
+
     Ticket parkVehicle(String vehicleNumber) {
         for (ParkingSpot spot : spots) {
             if (spot.isEmpty) {
@@ -41,4 +43,14 @@ class ParkingLot {
         }
         return money;
     }
+
+    void showSpots() {
+        for (ParkingSpot spot : spots) {
+            if (spot.isEmpty) {
+                System.out.println("Spot " + spot.spotNumber + ": Empty");
+            } else {
+                System.out.println("Spot " + spot.spotNumber + ": " + spot.vehicleNumber);
+            }
+        }
+    }  
 }

@@ -12,4 +12,5 @@ class ParkingSpot {
         isEmpty = true;
         vehicleNumber = null;
     }
+  
 }
