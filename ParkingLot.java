@@ -1,0 +1,44 @@
+import java.util.ArrayList;
+
+class ParkingLot {
+    ArrayList<ParkingSpot> spots = new ArrayList<>();
+
+    ParkingLot(int totalSpots) {
+        for (int i = 1; i <= totalSpots; i++) {
+            ParkingSpot spot = new ParkingSpot();
+            spot.spotNumber = i;
+            spots.add(spot);
+        }
+    }
+
+    Ticket parkVehicle(String vehicleNumber) {
+        for (ParkingSpot spot : spots) {
+            if (spot.isEmpty) {
+                spot.park(vehicleNumber);
+                Ticket t = new Ticket();
+                t.vehicleNumber = vehicleNumber;
+                t.spotNumber = spot.spotNumber;
+                t.entryTime = System.currentTimeMillis();
+                return t;
+            }
+        }
+        return null;
+    }
+
+    double leaveVehicle(Ticket ticket) {
+        long exitTime = System.currentTimeMillis();
+        long parkedTime = exitTime - ticket.entryTime;
+        double hoursDouble = parkedTime / (1000.0 * 60 * 60);
+        long hours = (long) Math.ceil(hoursDouble);
+        if (hours == 0) hours = 1;
+        double money = hours * 50;
+
+        for (ParkingSpot spot : spots) {
+            if (spot.spotNumber == ticket.spotNumber) {
+                spot.remove();
+                break;
+            }
+        }
+        return money;
+    }
+}
